@@ -40,6 +40,7 @@ final class GameUITests: Driver {
         app.swipeRight()
         XCTAssert(element(app, "finish-message").waitForExistence(timeout: 15))
         keep("won")
+        keepShow("won-show")
         tap(app, "keep-going")
         let before = cells(app)
         app.swipeLeft(); app.swipeDown(); app.swipeUp()
