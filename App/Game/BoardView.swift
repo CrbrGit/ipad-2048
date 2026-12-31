@@ -38,7 +38,7 @@ final class BoardState {
         settling?.cancel()
         settle()
         guard let step = session.game.move(direction) else { return }
-        withAnimation(.easeInOut(duration: pause)) {
+        animate(.easeInOut(duration: pause)) {
             var taken: [Int: Int] = [:]
             for i in tiles.indices {
                 guard let path = step.paths.first(where: { $0.from == tiles[i].cell }) else { continue }
@@ -87,11 +87,11 @@ struct BoardButtons: View {
 struct BoardView: View {
     let session: Session
     @Environment(Navigator.self) private var navigator
-    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+    @AppStorage("animations") private var animations = true
     @State private var hasMoved = false
     @FocusState private var hasKeys: Bool
 
-    private func move(_ direction: Direction) { session.board.move(direction, session, pause: reducesMotion ? 0 : 0.11) }
+    private func move(_ direction: Direction) { session.board.move(direction, session, pause: animations ? 0.15 : 0) }
 
     var body: some View {
         GeometryReader { space in
@@ -155,7 +155,7 @@ struct TileView: View {
         TileFace(value: tile.value, side: side, radius: radius)
             .scaleEffect(tile.isNew && !arrived ? 0.01 : 1)
             .phaseAnimator([1, 1.13, 1], trigger: tile.pops) { $0.scaleEffect($1) } animation: { _ in .easeInOut(duration: 0.08) }
-            .onAppear { withAnimation(.easeOut(duration: 0.15).delay(0.1)) { arrived = true } }
+            .onAppear { animate(.easeOut(duration: 0.15).delay(0.13)) { arrived = true } }
     }
 }
 
