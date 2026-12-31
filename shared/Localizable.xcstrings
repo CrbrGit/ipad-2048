@@ -1,22 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "2048": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2048"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2048"
-          }
-        }
-      }
-    },
     "%@ · %lld × %lld": {
       "localizations": {
         "en": {
