@@ -28,7 +28,6 @@ final class BoardState {
 
     /// Ends the last move: joined tiles become one.
     private func settle() {
-        settling?.cancel()
         tiles.removeAll(where: \.isLeaving)
         for (id, value) in joined { if let i = tiles.firstIndex(where: { $0.id == id }) { tiles[i].value = value; tiles[i].pops += 1 } }
         joined = []
@@ -36,6 +35,7 @@ final class BoardState {
 
     func move(_ direction: Direction, _ session: Session, pause: Double) {
         guard !session.isOver, !isLost else { return }
+        settling?.cancel()
         settle()
         guard let step = session.game.move(direction) else { return }
         withAnimation(.easeInOut(duration: pause)) {
